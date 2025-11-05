@@ -52,14 +52,14 @@ It looks for specific headers in the request and falls back to some defaults if 
 
 The user ip is determined by the following order:
 
-1. `X-Client-IP`  
-2. `X-Forwarded-For` (Header may return multiple IP addresses in the format: "client IP, proxy 1 IP, proxy 2 IP", so we take the the first one.)
-3. `CF-Connecting-IP` (Cloudflare)
+1. `X-Client-IP`
+2. `CF-Connecting-IP` (Cloudflare)
+3. `X-Forwarded-For` (Header may return multiple IP addresses in the format: "client IP, proxy 1 IP, proxy 2 IP", so we take the the first one.)
 4. `Fastly-Client-Ip` (Fastly CDN and Firebase hosting header when forwared to a cloud function)
 5. `True-Client-Ip` (Akamai and Cloudflare)
 6. `X-Real-IP` (Nginx proxy/FastCGI)
 7. `X-Cluster-Client-IP` (Rackspace LB, Riverbed Stingray)
-8. `X-Forwarded`, `Forwarded-For` and `Forwarded` (Variations of #2)
+8. `X-Forwarded`, `Forwarded-For` and `Forwarded` (Variations of #3)
 9. `req.connection.remoteAddress`
 10. `req.socket.remoteAddress`
 11. `req.connection.socket.remoteAddress`
